@@ -16,11 +16,11 @@
       --muted: #666;
       --card-bg: #131313;
     }
-
+ 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
     html { scroll-behavior: smooth; }
-
+ 
     body {
       background: var(--bg);
       color: var(--text);
@@ -29,8 +29,7 @@
       line-height: 1.7;
       overflow-x: hidden;
     }
-
-    /* Noise overlay */
+ 
     body::before {
       content: '';
       position: fixed;
@@ -40,15 +39,14 @@
       z-index: 1000;
       opacity: 0.4;
     }
-
-    /* ── HEADER ── */
+ 
     header {
       padding: 60px 6vw 40px;
       border-bottom: 1px solid var(--border);
       position: relative;
       overflow: hidden;
     }
-
+ 
     header::after {
       content: 'CP';
       position: absolute;
@@ -63,7 +61,7 @@
       line-height: 1;
       user-select: none;
     }
-
+ 
     .header-tag {
       display: inline-block;
       background: var(--accent);
@@ -77,7 +75,7 @@
       margin-bottom: 20px;
       animation: fadeDown 0.6s ease both;
     }
-
+ 
     h1 {
       font-family: 'Syne', sans-serif;
       font-size: clamp(36px, 7vw, 88px);
@@ -87,9 +85,9 @@
       margin-bottom: 20px;
       animation: fadeDown 0.6s 0.1s ease both;
     }
-
+ 
     h1 span { color: var(--accent); }
-
+ 
     .header-sub {
       color: var(--muted);
       font-size: 13px;
@@ -97,14 +95,14 @@
       animation: fadeDown 0.6s 0.2s ease both;
       margin-bottom: 28px;
     }
-
+ 
     .header-links {
       display: flex;
       gap: 16px;
       flex-wrap: wrap;
       animation: fadeDown 0.6s 0.3s ease both;
     }
-
+ 
     .header-links a {
       display: inline-flex;
       align-items: center;
@@ -117,18 +115,17 @@
       padding: 7px 14px;
       transition: all 0.2s;
     }
-
+ 
     .header-links a:hover {
       color: var(--accent);
       border-color: var(--accent);
     }
-
-    /* ── SECTION ── */
+ 
     section {
       padding: 60px 6vw;
       border-bottom: 1px solid var(--border);
     }
-
+ 
     .section-label {
       font-size: 11px;
       letter-spacing: 0.15em;
@@ -139,15 +136,14 @@
       align-items: center;
       gap: 12px;
     }
-
+ 
     .section-label::after {
       content: '';
       flex: 1;
       height: 1px;
       background: var(--border);
     }
-
-    /* ── PROJECTS GRID ── */
+ 
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -155,7 +151,7 @@
       background: var(--border);
       border: 1px solid var(--border);
     }
-
+ 
     .project-card {
       background: var(--card-bg);
       padding: 32px;
@@ -169,14 +165,13 @@
       transform: translateY(20px);
       animation: cardIn 0.5s ease forwards;
     }
-
+ 
     .project-card:nth-child(1) { animation-delay: 0.1s; }
     .project-card:nth-child(2) { animation-delay: 0.2s; }
     .project-card:nth-child(3) { animation-delay: 0.3s; }
-    .project-card:nth-child(4) { animation-delay: 0.4s; }
-
+ 
     .project-card:hover { background: #181818; }
-
+ 
     .project-card::before {
       content: '';
       position: absolute;
@@ -187,15 +182,15 @@
       transform-origin: left;
       transition: transform 0.3s ease;
     }
-
+ 
     .project-card:hover::before { transform: scaleX(1); }
-
+ 
     .project-number {
       font-size: 11px;
       color: var(--muted);
       letter-spacing: 0.1em;
     }
-
+ 
     .project-title {
       font-family: 'Syne', sans-serif;
       font-size: 20px;
@@ -203,20 +198,20 @@
       color: var(--text);
       line-height: 1.2;
     }
-
+ 
     .project-desc {
       color: var(--muted);
       font-size: 13px;
       line-height: 1.65;
       flex: 1;
     }
-
+ 
     .project-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
-
+ 
     .tag {
       font-size: 10px;
       letter-spacing: 0.08em;
@@ -226,7 +221,7 @@
       padding: 3px 8px;
       background: #0d1f25;
     }
-
+ 
     .project-link {
       display: inline-flex;
       align-items: center;
@@ -241,56 +236,17 @@
       border-bottom: 1px solid transparent;
       transition: border-color 0.2s;
     }
-
+ 
     .project-link:hover { border-color: var(--accent); }
-
     .project-link svg { transition: transform 0.2s; }
     .project-link:hover svg { transform: translate(2px, -2px); }
-
-    /* ── ADD PROJECT CARD ── */
-    .add-card {
-      background: var(--card-bg);
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      border: 1px dashed #2a2a2a;
-      text-align: center;
-      cursor: default;
-      min-height: 220px;
-    }
-
-    .add-card-icon {
-      width: 40px; height: 40px;
-      border: 1px solid #2a2a2a;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--muted);
-      font-size: 20px;
-    }
-
-    .add-card p {
-      color: var(--muted);
-      font-size: 12px;
-      max-width: 200px;
-      line-height: 1.6;
-    }
-
-    .add-card code {
-      background: #1a1a1a;
-      color: var(--accent);
-      padding: 2px 6px;
-      font-size: 11px;
-    }
-
-    /* ── SKILLS ── */
+ 
     .skills-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-
+ 
     .skill-chip {
       font-size: 12px;
       padding: 6px 14px;
@@ -299,13 +255,12 @@
       letter-spacing: 0.05em;
       transition: all 0.2s;
     }
-
+ 
     .skill-chip:hover {
       border-color: var(--accent);
       color: var(--accent);
     }
-
-    /* ── FOOTER ── */
+ 
     footer {
       padding: 32px 6vw;
       display: flex;
@@ -314,21 +269,19 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-
+ 
     footer p { color: var(--muted); font-size: 12px; }
     footer a { color: var(--accent); text-decoration: none; }
-
-    /* ── ANIMATIONS ── */
+ 
     @keyframes fadeDown {
       from { opacity: 0; transform: translateY(-12px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-
+ 
     @keyframes cardIn {
       to { opacity: 1; transform: translateY(0); }
     }
-
-    /* ── RESPONSIVE ── */
+ 
     @media (max-width: 600px) {
       .projects-grid { grid-template-columns: 1fr; }
       header::after { display: none; }
@@ -336,8 +289,7 @@
   </style>
 </head>
 <body>
-
-  <!-- HEADER -->
+ 
   <header>
     <div class="header-tag">Data Analyst · Data Science</div>
     <h1>Chaitanya<br/><span>Phulpagar</span></h1>
@@ -357,18 +309,11 @@
       </a>
     </div>
   </header>
-
-  <!-- PROJECTS -->
+ 
   <section>
     <div class="section-label">Projects</div>
-
     <div class="projects-grid" id="projects-grid">
-
-      <!-- ═══════════════════════════════════════
-           PROJECT 1
-           To add a new project: copy one <div class="project-card">
-           block and update the title, desc, tags, and link.
-           ═══════════════════════════════════════ -->
+ 
       <div class="project-card">
         <span class="project-number">01</span>
         <h2 class="project-title">Stock Price EDA &amp; Prediction</h2>
@@ -387,10 +332,7 @@
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
-
-      <!-- ═══════════════════════════════════════
-           PROJECT 2
-           ═══════════════════════════════════════ -->
+ 
       <div class="project-card">
         <span class="project-number">02</span>
         <h2 class="project-title">Real Estate Lead Conversion Dashboard</h2>
@@ -407,24 +349,29 @@
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
-
-      <!-- ═══════════════════════════════════════
-           ➕ ADD NEW PROJECT HERE
-           Copy the block above and paste it here.
-           Change the number, title, desc, tags & link.
-           ═══════════════════════════════════════ -->
-
-      <!-- Placeholder card -->
-      <div class="add-card">
-        <div class="add-card-icon">+</div>
-        <p>New project coming soon</p>
-        <p><code><!-- paste new card here --></code></p>
+ 
+      <div class="project-card">
+        <span class="project-number">03</span>
+        <h2 class="project-title">AI Voice Interview Prep Coach</h2>
+        <p class="project-desc">
+          Voice-enabled AI interview coaching web app — speak your answers out loud and get instant AI scoring across Clarity, Relevance &amp; Confidence (out of 10) with personalised improvement tips. Supports any role and difficulty level with real-time speech-to-text.
+        </p>
+        <div class="project-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Web Speech API</span>
+          <span class="tag">Claude AI</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+        <a class="project-link" href="https://cphulpagar-byte.github.io/interview-coach-AI-/" target="_blank">
+          View Live
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
       </div>
-
+ 
     </div>
   </section>
-
-  <!-- SKILLS -->
+ 
   <section>
     <div class="section-label">Skills</div>
     <div class="skills-row">
@@ -443,14 +390,16 @@
       <span class="skill-chip">Linear Regression</span>
       <span class="skill-chip">CRM Management</span>
       <span class="skill-chip">Sales Analytics</span>
+      <span class="skill-chip">JavaScript</span>
+      <span class="skill-chip">Web Speech API</span>
+      <span class="skill-chip">Claude AI API</span>
     </div>
   </section>
-
-  <!-- FOOTER -->
+ 
   <footer>
     <p>© 2025 Chaitanya Phulpagar</p>
     <p><a href="mailto:chaitanyaphulpagar2020@gmail.com">chaitanyaphulpagar2020@gmail.com</a> · Mumbai</p>
   </footer>
-
+ 
 </body>
 </html>
